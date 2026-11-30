@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin"><title>Smart-Up · 학교 업무 비서</title>
+<link rel="stylesheet" href="style.css"><script defer src="core.js"></script><script defer src="sync.js"></script><script defer src="config.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><a class="brand" href="./"><span>✦</span> Smart-Up</a><div class="bar"><button id="widget" hidden>미니 위젯</button><a id="googleMonth" class="header-link" href="https://calendar.google.com/calendar/u/0/r/month" target="_blank" rel="noopener noreferrer">Google 캘린더 확인 ↗</a><button id="google">Google 캘린더 연결</button></div></header>
+<main>
+  <section class="sync-panel"><div class="bar"><button id="cloudSync">일정 동기화</button><span id="syncStatus" role="status">이 기기에 저장 중 · Google Drive 연결 후 다른 기기와 동기화할 수 있습니다.</span></div><p class="hint">동기화하면 일정 내용이 본인 Google Drive에 저장됩니다. 학생 개인정보는 먼저 제거해 주세요. 공용 기기에서는 사용하지 마세요.</p></section>
+  <output id="googleStatus" class="google-notice" role="status" aria-live="polite" hidden></output>
+  <section class="intro"><p>🌿 학교 업무 비서</p><h1>오늘의 학교 업무</h1><div id="today"></div></section>
+  <section class="panel month" aria-labelledby="monthTitle">
+    <div class="month-header">
+      <h2 id="monthTitle" aria-live="polite">월별 캘린더</h2>
+      <div class="bar"><button id="prevMonth" type="button" aria-label="이전 달">‹</button><button id="currentMonth" type="button">오늘</button><button id="nextMonth" type="button" aria-label="다음 달">›</button></div>
+    </div>
+    <div id="monthGrid" class="month-grid"></div>
+    <div id="daySummary" class="day-summary" hidden></div>
+  </section>
+  <div class="stats" id="stats"></div>
+  <div class="columns">
+    <section class="panel input"><h2>📥 받은 메시지</h2>
+      <label for="messages">공문·학교 메신저·문자·카카오톡</label>
+      <textarea id="messages" maxlength="60000" placeholder="여기에 붙여넣으세요. 메시지 사이에 빈 줄을 두면 업무를 나누기 쉬워요."></textarea>
+      <div class="bar"><button class="primary" id="analyze">분석하고 자동 저장</button></div>
+      <p class="hint" id="analysisHint">기본 분석은 이 기기에서 실행됩니다. 저장된 업무는 이 브라우저에서 다시 열 수 있습니다.</p>
+      <details><summary>개인정보 가리기</summary><label for="names">가릴 이름·정보 (쉼표로 구분)</label><input id="names" autocomplete="off"><button id="mask">입력에서 가리기</button><p class="hint">연락처 등 일부 패턴을 자동 가립니다. 이름·주소·상담 내용은 직접 확인해 주세요.</p></details>
+      <output id="status" role="status" aria-live="polite"></output>
+    </section>
+    <section class="panel tasks"><div class="bar toolbar"><h2>🗓️ 업무 목록</h2><button id="bulk">선택 업무 등록</button></div>
+      <div class="task-tabs" id="taskTabs" role="tablist" aria-label="업무 목록 보기">
+        <button id="tab-all" type="button" role="tab" aria-controls="list" aria-selected="true" data-filter="all">전체</button>
+        <button id="tab-week" type="button" role="tab" aria-controls="list" aria-selected="false" tabindex="-1" data-filter="week">이번 주</button>
+        <button id="tab-today" type="button" role="tab" aria-controls="list" aria-selected="false" tabindex="-1" data-filter="today">오늘</button>
+        <button id="tab-soon" type="button" role="tab" aria-controls="list" aria-selected="false" tabindex="-1" data-filter="soon">마감 임박</button>
+        <button id="tab-review" type="button" role="tab" aria-controls="list" aria-selected="false" tabindex="-1" data-filter="review">확인 필요</button>
+        <button id="tab-done" type="button" role="tab" aria-controls="list" aria-selected="false" tabindex="-1" data-filter="done">완료</button>
+        <button id="tab-date" type="button" role="tab" aria-controls="list" aria-selected="false" tabindex="-1" data-filter="date" hidden>선택한 날짜</button>
+      </div>
+      <div id="list" role="tabpanel" aria-labelledby="tab-all" tabindex="0"></div>
+    </section>
+  </div>
+</main>
+<dialog id="dialog" aria-labelledby="modalTitle"><form method="dialog"><h2 id="modalTitle"></h2><div id="modalBody"></div><p id="modalStatus" role="alert"></p><div class="bar"><button value="cancel" formnovalidate>닫기</button><button class="primary" id="confirm" value="ok">확인</button></div></form></dialog>
+<footer>Smart-Up · 서울 시간 (Asia/Seoul) · <a href="Paperlogy-OFL.txt" target="_blank" rel="noopener">페이퍼로지 라이선스</a></footer>
+</body></html>
