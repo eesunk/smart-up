@@ -132,9 +132,9 @@ $('prevMonth').onclick=()=>{shownMonth=C.shift(shownMonth+'-01',-1).slice(0,7);r
 $('nextMonth').onclick=()=>{shownMonth=C.shift(shownMonth+'-01',32).slice(0,7);renderMonth(C.today());};
 $('currentMonth').onclick=()=>{const today=C.today();shownMonth=today.slice(0,7);renderMonth(today);};
 function render(){
-  const day=C.today(), monday=C.shift(day,-C.weekday(day)), sunday=C.shift(monday,6), limit=C.shift(day,3);
-  const filters={all:t=>true,date:t=>C.onDay(t,chosenDay),today:t=>!t.done&&C.onDay(t,day),soon:t=>!t.done&&t.deadline&&t.deadline<=limit,
-    week:t=>!t.done&&[t.date,t.deadline].some(d=>d>=monday&&d<=sunday),review:needs,done:t=>t.done};
+  const day=C.today(), monday=C.shift(day,-C.weekday(day)), sunday=C.shift(monday,6);
+  const filters={all:t=>!t.done,date:t=>!t.done&&C.onDay(t,chosenDay),today:t=>!t.done&&C.onDay(t,day),
+    week:t=>!t.done&&[t.date,t.deadline].some(d=>d>=monday&&d<=sunday),done:t=>!!t.done};
   $('today').textContent=new Intl.DateTimeFormat('ko-KR',{dateStyle:'full',timeZone:C.TZ}).format(new Date());
   renderMonth(day);
   $('tab-date').hidden=!chosenDay;
@@ -144,7 +144,7 @@ function render(){
     tab.setAttribute('aria-selected',String(current));tab.tabIndex=current?0:-1;
   }
   $('list').setAttribute('aria-labelledby','tab-'+activeFilter);
-  $('stats').replaceChildren(...[['오늘 할 일','today'],['마감 임박 · 지연','soon'],['이번 주 업무','week']].map(([label,f])=>{
+  $('stats').replaceChildren(...[['오늘 할 일','today'],['전체 할 일','all'],['이번 주 업무','week']].map(([label,f])=>{
     const b=button(label,()=>selectFilter(f));
     b.append(element('strong',tasks.filter(filters[f]).length+'건'));return b;
   }));
@@ -562,3 +562,4 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)queueCloud
 window.addEventListener('storage',e=>{if(e.key===SmartSync.KEY&&e.newValue){try{tasks=cloudJournal.tasks();render();syncWidget();}catch{status('다른 창에서 저장한 업무를 읽을 수 없습니다.');}}});
 render();
 if(native&&storageReady&&localStorage.getItem(storage)!==null)syncWidget();
+
