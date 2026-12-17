@@ -102,10 +102,9 @@ function renderMonth(today){
     if(date===today)number.setAttribute('aria-current','date');
     number.setAttribute('aria-label',date+' 새 일정 · 업무 '+items.length+'건');cell.append(number);
     for(const task of items.slice(0,2)){
-      const prefix=task.deadline===date&&task.date!==date?'마감 · ':'';
-      const entry=button(prefix+task.title,()=>edit(task));
+      const entry=button(task.title,()=>edit(task));
       entry.className='month-entry category-'+C.categoryKey(task.category)+(task.done?' is-done':'');
-      entry.title=prefix+task.title;cell.append(entry);
+      entry.title=task.title;cell.append(entry);
     }
     if(items.length>2){
       const more=button('+'+(items.length-2)+'건',()=>{selectDate(date);$('daySummary').querySelector('button')?.focus();});
@@ -122,8 +121,8 @@ function renderMonth(today){
     if(!items.length)summary.append(element('p','이 날짜의 업무가 없습니다.','hint'));
     for(const task of items){
       const line=element('div',undefined,'summary-item');
-      const title=button((task.deadline===chosenDay&&task.date!==chosenDay?'마감 · ':'')+task.title,()=>edit(task));
-      title.className='summary-edit';line.append(taskTag(task),title);
+      const title=button(task.title,()=>edit(task));
+      title.className='summary-edit';if(task.done)title.style.textDecoration='line-through';line.append(taskTag(task),title);
       summary.append(line);
     }
   }
